@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rise &amp; Derive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+
+        <header>
+            <h1>Rise &amp; Derive</h1>
+            <p>The Ultimate Differential Calculus Adventure</p>
+        </header>
+
+        
+<!-- HOMEPAGE -->
+
+<main class="game-card home-screen" id="homeScreen">
+    <section class="home-copy">
+        <p class="home-kicker">A FOREST BOARD GAME ADVENTURE</p>
+        <h2>Ready to Challenge Yourself?</h2>
+        <p class="description">Roll the dice, solve calculus questions, climb ladders, and avoid snakes!</p>
+        <div class="home-menu">
+            <button id="startButton">PLAY GAME</button>
+            <button id="homeHowToPlay" class="wood-menu-button">HOW TO PLAY</button>
+            <button id="homeSoundToggle" class="wood-menu-button">SOUND ON</button>
+        </div>
+    </section>
+    <div class="home-mascot" aria-hidden="true">
+        <span class="mascot-equation">∫ f(x) dx</span>
+        <span class="mascot-snake">🐍</span>
+        <span class="mascot-die">🎲</span>
+        <span class="mascot-caption">ROLL • SOLVE • CLIMB</span>
+    </div>
+</main>
+
+<!-- GAME SETUP SCREEN -->
+
+
+<!-- GAME SETUP SCREEN -->
+
+<main class="game-card" id="setupScreen" style="display: none;">
+
+    <h2>PLAYER SELECTION</h2>
+
+    <p class="description">
+        Enter the names of the players before starting
+        your Differential Calculus adventure!
+    </p>
+
+    <!-- PLAYER 1 -->
+
+    <div class="player-input">
+        <label for="player1Name">PLAYER 1</label>
+        <input
+            type="text"
+            id="player1Name"
+            placeholder="Enter Player 1 name"
+        >
+    </div>
+
+    <!-- PLAYER 2 -->
+
+    <div class="player-input">
+        <label for="player2Name">PLAYER 2</label>
+        <input
+            type="text"
+            id="player2Name"
+            placeholder="Enter Player 2 name"
+        >
+    </div>
+
+    <button id="continueButton">CONTINUE</button>
+
+    <button id="backButton" class="screen-back-button">← BACK</button>
+
+</main>
+
+
+<!-- DIFFICULTY SELECTION SCREEN -->
+
+<main class="game-card" id="difficultyScreen" style="display: none;">
+
+    <button class="screen-back-button" id="backDifficultyButton">← BACK</button>
+
+    <h2>CHOOSE YOUR DIFFICULTY</h2>
+
+    <p class="description">
+        Select your challenge level and prepare
+        for your Differential Calculus adventure!
+    </p>
+
+    <!-- EASY ROUND -->
+
+    <div class="difficulty-option">
+        <button id="easyButton" class="difficulty-button easy">
+            EASY
+        </button>
+
+        <p>ROUND 1 - Beginner</p>
+        <small>Basic derivatives and power rule</small>
+    </div>
+
+    <!-- MEDIUM ROUND -->
+
+    <div class="difficulty-option">
+        <button id="mediumButton" class="difficulty-button medium">
+            MEDIUM
+        </button>
+
+        <p>ROUND 2 - Intermediate</p>
+        <small>Product, quotient, and chain rules</small>
+    </div>
+
+    <!-- HARD ROUND -->
+
+    <div class="difficulty-option">
+        <button id="hardButton" class="difficulty-button hard">
+            HARD
+        </button>
+
+        <p>ROUND 3 - Advanced</p>
+        <small>Complex differentiation problems</small>
+    </div>
+
+</main>
+
+
+<!-- GAME SCREEN -->
+
+<main class="game-card" id="gameScreen" style="display: none;">
+
+    <button class="screen-back-button" id="backGameButton">← BACK</button>
+
+    <h2>Rise &amp; Derive</h2>
+
+    <p class="description">
+        Your adventure is about to begin!
+    </p>
+
+    <!-- SELECTED ROUND -->
+
+    <div class="round-display">
+
+        <h3 id="roundTitle">ROUND 1 - EASY</h3>
+
+        <p id="roundDescription">
+            Basic Differential Calculus
+        </p>
+
+    </div>
+
+    <!-- PLAYER INFORMATION -->
+
+    <div class="game-players">
+
+        <h3>PLAYERS</h3>
+
+        <p id="displayPlayer1">Player 1</p>
+
+        <p id="displayPlayer2">Player 2</p>
+
+    </div>
+
+    <button id="beginGameButton">⚔ START GAME ⚔</button>
+
+</main>
+
+<!-- GAME BOARD SCREEN -->
+<main class="game-card board-screen" id="boardScreen" style="display: none;">
+
+    <button class="screen-back-button" id="backBoardButton">← BACK</button>
+
+    <h2>Rise &amp; Derive</h2>
+
+    <div class="board-info">
+    <h3 id="currentPlayerDisplay">WAITING FOR PLAYER...</h3>
+    <p id="roundInfo">ROUND 1 - EASY</p>
+</div>
+
+<!-- PLAYER STATUS PANEL -->
+<div class="player-status-panel">
+
+    <div class="player-status">
+        <h3 id="player1StatusName">PLAYER 1</h3>
+
+        <p>Position: <span id="player1PositionDisplay">1</span></p>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="player1Progress"></div>
+        </div>
+
+        <p class="progress-label">Progress to Tile 30</p>
+    </div>
+
+    <div class="player-status">
+        <h3 id="player2StatusName">PLAYER 2</h3>
+
+        <p>Position: <span id="player2PositionDisplay">1</span></p>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="player2Progress"></div>
+        </div>
+
+        <p class="progress-label">Progress to Tile 30</p>
+    </div>
+
+</div>
+
+    <div class="game-layout">
+
+        <!-- GAME BOARD -->
+        <div class="board-container">
+            <div class="board-side-player side-player-one" id="boardSidePlayer1" aria-label="Player 1">
+                <span class="side-player-avatar" aria-hidden="true">🧙🏻</span>
+                <span class="side-player-name">PLAYER 1</span>
+            </div>
+            <div class="board-side-player side-player-two" id="boardSidePlayer2" aria-label="Player 2">
+                <span class="side-player-avatar" aria-hidden="true">🧑🏽‍🚀</span>
+                <span class="side-player-name">PLAYER 2</span>
+            </div>
+            <div class="game-board" id="gameBoard"></div>
+        </div>
+
+        <!-- GAME CONTROLS -->
+        <div class="game-controls">
+
+            <div class="dice-panel">
+                <h3>DICE</h3>
+                <div id="diceDisplay">🎲</div>
+                <output id="diceResultDisplay" class="dice-result" aria-live="polite">Roll result: —</output>
+                <button id="rollButton" disabled>ROLL DICE</button>
+            </div>
+
+            <div class="question-panel">
+                <h3>QUESTION</h3>
+
+                <p id="questionText">
+                    Answer the question to unlock the dice.
+                </p>
+
+                <input
+                    type="text"
+                    id="answerInput"
+                    placeholder="Enter your answer"
+                >
+
+                <button id="submitAnswerButton">
+                    SUBMIT ANSWER
+                </button>
+
+                <p id="feedbackMessage"></p>
+            </div>
+
+        </div>        </div>
+
+        <!-- NEXT ROUND BUTTON -->
+        <div class="next-round-container">
+            <button id="nextRoundButton" style="display: none;">
+                NEXT ROUND
+            </button>
+        </div>
+
+    </div>
+
+    </div>
+
+</main>
+
+        <footer>
+            <p>Learn. Solve. Advance. Win.</p>
+        </footer>
+
+    </div>
+
+    <div class="modal-backdrop" id="howToPlayModal" role="dialog" aria-modal="true" hidden>
+      <section class="how-card"><button class="modal-close" id="closeHowToPlay" aria-label="Close">×</button><p class="eyebrow">RISE &amp; DERIVE FIELD GUIDE</p><h2>How to Play</h2><p class="description">Race across the board. Think quickly, roll boldly, and watch the path.</p><ol class="rules-list"><li><b>Take turns.</b> Player 1 and Player 2 answer a calculus question before each roll.</li><li><b>Choose an answer.</b> Pick A, B, C, or D. Correct answers unlock the die; a wrong answer ends your turn.</li><li><b>Roll and move.</b> Roll the 3D die, then your character hops one tile at a time for each point.</li><li><b>Climb or slide.</b> Land at a ladder base to climb up, or on a snake head to slide down.</li><li><b>Reach tile 30.</b> The first player to land on or pass the final tile wins.</li></ol><button class="primary-button" id="gotItButton">GOT IT</button></section>
+    </div>
+    <script src="script.js"></script>
+    <script src="board-art.js"></script>
+</body>
+</html>
